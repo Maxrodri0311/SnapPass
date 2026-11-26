@@ -1,0 +1,61 @@
+# ============================================================================
+# SnapPass — Security & Build Ignore Rules (OPSEC Enforced)
+# ============================================================================
+
+# 1. Pre-Hackathon & Internal Planning (Strictly Local)
+.planning/
+
+# 2. Environment Variables & Secrets (ZERO SECRETS IN REPO)
+.env
+.env.*
+!.env.example
+
+# 3. Solana / Anchor Keypairs & Wallets (CRITICAL OPSEC)
+*keypair*.json
+*wallet*.json
+id.json
+relayer*.json
+deployer*.json
+issuer*.json
+merchant*.json
+authority*.json
+*.pem
+*.key
+.anchor/
+test-ledger/
+
+# 4. Rust / Cargo / Anchor Build Artifacts
+target/
+**/*.rs.bk
+Cargo.lock
+
+# 5. Python (FastAPI Relayer & Verifier SDK)
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# 6. Frontend (React + TypeScript + Vite)
+node_modules/
+frontend/dist/
+frontend/build/
+.vite/
+*.local
+
+# 7. OS & IDE Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.log
