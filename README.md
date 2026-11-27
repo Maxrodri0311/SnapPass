@@ -7,8 +7,8 @@
 
 > ### ⚡ Judge Quick-Verification Panel (Zero SOL • Zero Extensions Required)
 > - **Solana Devnet Program ID:** [`9Zg8VjTxxAUHJycmZsJt27krSgPySbEuPn5habnnu8wv`](https://explorer.solana.com/address/9Zg8VjTxxAUHJycmZsJt27krSgPySbEuPn5habnnu8wv?cluster=devnet)
-> - **Live Demo (Incognito, 0 SOL, 0 Extensions):** `TBD_VERCEL_URL`
-> - **Gasless Relayer Health:** `TBD_RENDER_URL/health`
+> - **Live Demo (Incognito, 0 SOL, 0 Extensions):** [https://snappass-solana.vercel.app](https://snappass-solana.vercel.app)
+> - **Gasless Relayer Health:** [https://snappass-relayer-api.onrender.com/health](https://snappass-relayer-api.onrender.com/health)
 > - **Demo Video (< 3 min):** `TBD_VIDEO_URL`
 
 ---
