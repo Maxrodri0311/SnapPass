@@ -11,6 +11,7 @@
 !.env.example
 
 # 3. Solana / Anchor Keypairs & Wallets (CRITICAL OPSEC)
+.keys/
 *keypair*.json
 *wallet*.json
 id.json
@@ -49,6 +50,7 @@ frontend/dist/
 frontend/build/
 .vite/
 *.local
+*.tsbuildinfo
 
 # 7. OS & IDE Artifacts
 .DS_Store
