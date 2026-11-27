@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --snap-bg: #FAF9F5;
+  --snap-panel: rgba(255, 255, 255, 0.78);
+  --snap-border: #E5E3DC;
+  --snap-ink: #09090B;
+  --snap-yellow: #FACC15;
+  --snap-amber: #EAB308;
+  --snap-cyan: #22D3EE;
+  --snap-emerald: #34D399;
+}
+
+html.dark {
+  --snap-bg: #09090D;
+  --snap-panel: rgba(18, 18, 26, 0.72);
+  --snap-border: rgba(255, 255, 255, 0.08);
+  --snap-ink: #F4F4F5;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--snap-bg);
+  color: var(--snap-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+code,
+pre {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.snap-glass-panel {
+  background: var(--snap-panel);
+  border: 1px solid var(--snap-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
