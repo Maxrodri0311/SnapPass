@@ -1,0 +1,47 @@
+services:
+  - type: web
+    name: snappass-relayer-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: SOLANA_CLUSTER
+        value: devnet
+      - key: SOLANA_RPC_URL
+        value: https://api.devnet.solana.com
+      - key: SNAPPASS_PROGRAM_ID
+        value: 9Zg8VjTxxAUHJycmZsJt27krSgPySbEuPn5habnnu8wv
+      - key: USDC_MINT_ADDRESS
+        value: 97RkWMrviy4exQQ2dezy1VGrFaQLep1iwGgKoMkUixLs
+      - key: PROTOCOL_CONFIG_PDA
+        value: 6QzjKtREDz1rtvQDApAS4m3SvhjmXiiPm6QiSznU6ZAG
+      - key: VAULT_TOKEN_ACCOUNT_PDA
+        value: C4AJpzoBHvHcYAaCtuKsBxPjFHpmDrThwywgrCJkZyGg
+      - key: RELAYER_PUBKEY
+        value: 2qoPLfHtnu6wmqhLPLBVCwHkNadWHtHg8wd9mqs96QT9
+      - key: MERCHANT_PUBKEY
+        value: AVxrvxEs4MmyoYKLhxP1PFG3NdYpvwX4cQ4tFFCHAwd4
+      - key: MERCHANT_TREASURY_ATA
+        value: 2X6WTnAQFm8xYpgDXZSqdsGfCh6GPA7ZUWNpSerSyqYu
+      - key: DEMO_ISSUER_REFUND_ATA
+        value: 3pgVZ2jZNfodWH1sVow2wcjGfLduRH5xXKU7QTdwXXMY
+      - key: PLAN_ANALYTICS_24H_PDA
+        value: GYXgMMCGDKasdieSW6fZR7obZCvEwbATNSrXSe2yLeJJ
+      - key: PLAN_AICOPILOT_7D_PDA
+        value: HkJizio3kswi4k2zmgJqvUHfkyCSdPVppYys5YD2WrmT
+      - key: PLAN_PROBUNDLE_30D_PDA
+        value: HPAmpZrW9DuLmPbH3DKGFGsNV71ucuMFiHqT1E6XQPFt
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: RATE_LIMIT_RELAY_PER_MIN
+        value: "20"
+      - key: RATE_LIMIT_MINT_VOUCHER_PER_MIN
+        value: "5"
+      - key: RELAYER_KEYPAIR_JSON
+        sync: false
+      - key: MERCHANT_KEYPAIR_JSON
+        sync: false
