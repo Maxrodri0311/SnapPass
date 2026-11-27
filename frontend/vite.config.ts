@@ -12,6 +12,17 @@ export default defineConfig({
       buffer: 'buffer',
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'solana-vendor': ['@solana/web3.js', 'buffer'],
+          'motion-vendor': ['framer-motion'],
+          'ui-vendor': ['lucide-react', 'canvas-confetti'],
+        },
+      },
+    },
+  },
   server: {
     port: 5173,
     host: true,

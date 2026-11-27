@@ -16,8 +16,8 @@
 html.dark {
   --snap-bg: #09090D;
   --snap-panel: rgba(18, 18, 26, 0.72);
-  --snap-border: rgba(255, 255, 255, 0.1);
-  --snap-ink: #F8FAFC;
+  --snap-border: rgba(255, 255, 255, 0.08);
+  --snap-ink: #F4F4F5;
 }
 
 body {

@@ -22,8 +22,8 @@ interface FloatingParticle {
 
 /**
  * 60fps Lightweight Ambient Canvas Background
- * Combines Radiant Mesh soft blobs + interactive floating particles + subtle halftone grid overlay
- * Dynamically adapts palette between Dark Mode (Obsidian #09090D) and Light Mode (Warm Ivory #FAF9F5).
+ * Optimized with DPR cap (<= 1.5), Page Visibility API pause when tab is hidden,
+ * mobile particle scaling (< 768px), and prefers-reduced-motion compliance.
  */
 export const AmbientCanvasBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -40,16 +40,31 @@ export const AmbientCanvasBackground: React.FC = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
     let animationFrameId = 0;
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+    let isRunning = false;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    const configureCanvasDimensions = () => {
+      if (!canvas) return;
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    configureCanvasDimensions();
 
     const mouse = { x: width * 0.5, y: height * 0.35 };
 
     const handleResize = () => {
-      if (!canvas) return;
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      configureCanvasDimensions();
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -57,63 +72,63 @@ export const AmbientCanvasBackground: React.FC = () => {
       mouse.y = e.clientY;
     };
 
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-
     const blobs: BlobNode[] = [
       {
         x: width * 0.2,
         y: height * 0.25,
-        vx: 0.35,
-        vy: 0.25,
+        vx: 0.32,
+        vy: 0.22,
         radius: Math.max(width, height) * 0.32,
-        darkColor: 'rgba(250, 204, 21, 0.11)', // Snap Yellow
+        darkColor: 'rgba(250, 204, 21, 0.10)',
         lightColor: 'rgba(250, 204, 21, 0.18)',
       },
       {
         x: width * 0.78,
         y: height * 0.3,
-        vx: -0.3,
-        vy: 0.28,
+        vx: -0.28,
+        vy: 0.25,
         radius: Math.max(width, height) * 0.3,
-        darkColor: 'rgba(34, 211, 238, 0.08)', // Electric Cyan
+        darkColor: 'rgba(34, 211, 238, 0.08)',
         lightColor: 'rgba(34, 211, 238, 0.12)',
       },
       {
         x: width * 0.5,
         y: height * 0.78,
-        vx: 0.25,
-        vy: -0.32,
+        vx: 0.24,
+        vy: -0.28,
         radius: Math.max(width, height) * 0.34,
-        darkColor: 'rgba(52, 211, 153, 0.07)', // Emerald Success
+        darkColor: 'rgba(52, 211, 153, 0.07)',
         lightColor: 'rgba(234, 179, 8, 0.12)',
       },
     ];
 
-    const particles: FloatingParticle[] = Array.from({ length: 34 }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      size: 1.2 + Math.random() * 2,
-      alpha: 0.2 + Math.random() * 0.5,
-    }));
+    const particleCount = width < 768 ? 16 : 32;
+    const particles: FloatingParticle[] = Array.from(
+      { length: particleCount },
+      () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.42,
+        vy: (Math.random() - 0.5) * 0.42,
+        size: 1.2 + Math.random() * 1.8,
+        alpha: 0.2 + Math.random() * 0.5,
+      })
+    );
 
-    const render = () => {
+    const drawFrame = (animate: boolean) => {
       const dark = isDarkRef.current;
       ctx.clearRect(0, 0, width, height);
 
-      // Base background fill
       ctx.fillStyle = dark ? '#09090D' : '#FAF9F5';
       ctx.fillRect(0, 0, width, height);
 
-      // 1. Radiant Mesh Blobs
       for (const blob of blobs) {
-        blob.x += blob.vx;
-        blob.y += blob.vy;
-
-        if (blob.x < 0 || blob.x > width) blob.vx *= -1;
-        if (blob.y < 0 || blob.y > height) blob.vy *= -1;
+        if (animate) {
+          blob.x += blob.vx;
+          blob.y += blob.vy;
+          if (blob.x < 0 || blob.x > width) blob.vx *= -1;
+          if (blob.y < 0 || blob.y > height) blob.vy *= -1;
+        }
 
         const grad = ctx.createRadialGradient(
           blob.x,
@@ -132,23 +147,23 @@ export const AmbientCanvasBackground: React.FC = () => {
         ctx.fill();
       }
 
-      // 2. Interactive Floating Particles
       for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
+        if (animate) {
+          p.x += p.vx;
+          p.y += p.vy;
 
-        if (p.x < 0) p.x = width;
-        if (p.x > width) p.x = 0;
-        if (p.y < 0) p.y = height;
-        if (p.y > height) p.y = 0;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
 
-        // Subtle attraction/repulsion to cursor
-        const dx = mouse.x - p.x;
-        const dy = mouse.y - p.y;
-        const dist = Math.hypot(dx, dy);
-        if (dist < 160 && dist > 1) {
-          p.x -= (dx / dist) * 0.35;
-          p.y -= (dy / dist) * 0.35;
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 150 && dist > 1) {
+            p.x -= (dx / dist) * 0.32;
+            p.y -= (dy / dist) * 0.32;
+          }
         }
 
         ctx.fillStyle = dark
@@ -158,25 +173,57 @@ export const AmbientCanvasBackground: React.FC = () => {
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
       }
-
-      animationFrameId = requestAnimationFrame(render);
     };
 
-    render();
+    const tick = () => {
+      if (!isRunning) return;
+      drawFrame(true);
+      animationFrameId = requestAnimationFrame(tick);
+    };
+
+    const startLoop = () => {
+      if (prefersReducedMotion) {
+        drawFrame(false);
+        return;
+      }
+      if (!isRunning && !document.hidden) {
+        isRunning = true;
+        animationFrameId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stopLoop = () => {
+      isRunning = false;
+      cancelAnimationFrame(animationFrameId);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        stopLoop();
+      } else {
+        startLoop();
+      }
+    };
+
+    window.addEventListener('resize', handleResize);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    startLoop();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      stopLoop();
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 
   return (
     <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <canvas ref={canvasRef} className="h-full w-full" />
-      {/* Subtle Halftone Dot Matrix Overlay */}
       <div
-        className="absolute inset-0 opacity-[0.14] dark:opacity-[0.18]"
+        className="absolute inset-0 opacity-[0.14] dark:opacity-[0.16]"
         style={{
           backgroundImage:
             'radial-gradient(rgba(250, 204, 21, 0.45) 1px, transparent 1px)',

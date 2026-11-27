@@ -9,11 +9,11 @@ interface ThemeContextValue {
   setTheme: (theme: SnapTheme) => void;
 }
 
-const THEME_STORAGE_KEY = 'snappass_theme_v2';
+const THEME_STORAGE_KEY = 'snappass_theme_v3_default_light';
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'dark',
-  isDark: true,
+  theme: 'light',
+  isDark: false,
   toggleTheme: () => {},
   setTheme: () => {},
 });
@@ -28,7 +28,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({
     } catch {
       // ignore storage errors
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
