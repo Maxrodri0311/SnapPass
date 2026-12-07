@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import base64
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, List, Optional
 
 import httpx
 from solders.hash import Hash
@@ -18,7 +18,7 @@ from solders. instruction import Instruction
 from solders.keypair import Keypair
 from solders.message import Message
 from solders.pubkey import Pubkey
-from solders.transaction import Transaction, VersionedTransaction
+from solders.transaction import Transaction
 
 
 class SolanaRpcError(RuntimeError):

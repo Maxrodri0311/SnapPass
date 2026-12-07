@@ -13,6 +13,7 @@
 # 3. Solana / Anchor Keypairs & Wallets (CRITICAL OPSEC)
 .keys/
 *keypair*.json
+*-keypair.json
 *wallet*.json
 id.json
 relayer*.json

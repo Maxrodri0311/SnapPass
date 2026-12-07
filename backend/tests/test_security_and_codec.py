@@ -155,7 +155,6 @@ def test_relayer_firewall_blocks_role_pinning_attack() -> None:
     attacker_kp = Keypair()
     program_id = Keypair().pubkey()
     usdc_mint = Keypair().pubkey()
-    attacker_ata = Keypair().pubkey()
 
     # Attacker crafts a `close_card` instruction but places `relayer_kp.pubkey()` in BOTH `payer` and `owner`
     # or swaps `relayer_kp.pubkey()` into `refund_token_account` to abuse Relayer's signature
@@ -202,6 +201,7 @@ def test_relayer_firewall_blocks_admin_or_issuer_instructions() -> None:
 
 def test_fastapi_endpoints_config_and_agent_guardrail() -> None:
     from fastapi.testclient import TestClient
+
     from backend.main import app
 
     client = TestClient(app)
@@ -316,7 +316,9 @@ def test_to_bytes_versioned_legacy_transaction_verification() -> None:
 
 def test_health_endpoint_keypair_json_env_and_config_contract(monkeypatch) -> None:
     import json
+
     from fastapi.testclient import TestClient
+
     from backend.main import _load_or_ephemeral_keypair, app
 
     client = TestClient(app)
@@ -366,6 +368,7 @@ def test_health_endpoint_keypair_json_env_and_config_contract(monkeypatch) -> No
 
 def test_relay_structured_anchor_error_400_format(monkeypatch) -> None:
     from fastapi.testclient import TestClient
+
     import backend.main as main_mod
     from backend.rpc_client import SolanaRpcError
 
@@ -406,6 +409,7 @@ def test_relay_structured_anchor_error_400_format(monkeypatch) -> None:
 
 def test_assistant_ask_endpoint() -> None:
     from fastapi.testclient import TestClient
+
     from backend.main import app
 
     client = TestClient(app)

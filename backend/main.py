@@ -30,12 +30,11 @@ from solders.keypair import Keypair
 from solders.message import Message, to_bytes_versioned
 from solders.pubkey import Pubkey
 from solders.signature import Signature
-from solders.transaction import Transaction, VersionedTransaction
+from solders.transaction import VersionedTransaction
 
 from backend.rpc_client import SolanaRpcClient
 from backend.solana_codec import (
      audit_and_cosign_transaction,
-    build_claim_voucher_to_card_ix,
     build_create_voucher_ix,
     build_unlock_plan_ix,
     derive_associated_token_address,
