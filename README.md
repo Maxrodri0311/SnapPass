@@ -1,6 +1,5 @@
 # SnapPass (`snappass`)
 
-[![CI](https://github.com/Maxrodri0311/SnapPass/actions/workflows/ci.yml/badge.svg)](https://github.com/Maxrodri0311/SnapPass/actions/workflows/ci.yml)
 [![Solana Devnet](https://img.shields.io/badge/Solana-Devnet_Live-14F195?logo=solana&logoColor=white)](https://explorer.solana.com/address/9Zg8VjTxxAUHJycmZsJt27krSgPySbEuPn5habnnu8wv?cluster=devnet)
 [![Anchor Rust](https://img.shields.io/badge/Anchor-Rust_Program-FACC15?logo=rust&logoColor=black)](programs/snappass/src/lib.rs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34D399.svg)](LICENSE)
